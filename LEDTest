@@ -1,0 +1,25 @@
+from Phidget22.Phidget import *
+from Phidget22.Devices.DigitalOutput import *
+import time
+
+#returns a output port at the specified channel
+def createOutput(channel):
+    digitalOutput = DigitalOutput()
+    digitalOutput.setChannel(channel)
+    return digitalOutput
+
+
+def main():
+	digital_outputs = []
+	for channel in range(8):
+		digital_outputs.append(createOutput(channel))
+	for output in range(len(digital_outputs)):
+		digital_outputs[output].openWaitForAttachment(5000)
+	for output in digital_outputs:
+		output.setDutyCycle(1)
+		time.sleep(.5)
+		output.setDutyCycle(0)
+	for output in digital_outputs:
+		output.close()
+
+main()
