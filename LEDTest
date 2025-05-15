@@ -15,8 +15,9 @@ def main():
 		digital_outputs.append(createOutput(channel))
 	for output in range(len(digital_outputs)):
 		digital_outputs[output].openWaitForAttachment(5000)
+  	#Assign any event handlers you need before calling open so that no events are missed.
 	for output in digital_outputs:
-		output.setDutyCycle(1)
+		output.setDutyCycle(1) #effectively brightness, how fast the LED flashes
 		time.sleep(.5)
 		output.setDutyCycle(0)
 	for output in digital_outputs:
