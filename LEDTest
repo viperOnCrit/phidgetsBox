@@ -11,15 +11,15 @@ def createOutput(channel):
 
 def main():
 	digital_outputs = []
-	for channel in range(8):
+	for channel in range(16):
 		digital_outputs.append(createOutput(channel))
 	for output in range(len(digital_outputs)):
 		digital_outputs[output].openWaitForAttachment(5000)
   	#Assign any event handlers you need before calling open so that no events are missed.
 	for output in digital_outputs:
-		output.setDutyCycle(1) #effectively brightness, how fast the LED flashes
+		output.setState(True)
 		time.sleep(.5)
-		output.setDutyCycle(0)
+		output.setState(False)
 	for output in digital_outputs:
 		output.close()
 
